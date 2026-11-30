@@ -21,6 +21,10 @@ allow = [
 ]
 
 [advisories]
+# cargo-deny 0.22 checks unmaintained crates only among direct dependencies by
+# default. Keep the whole tree in scope, so a new unmaintained advisory deep
+# in the graph still fails the check.
+unmaintained = "all"
 ignore = [
     # fxhash is unmaintained. It reaches us only transitively, through
     # kuchikiki -> selectors -> fxhash; we do not use selectors' CSS matching,
